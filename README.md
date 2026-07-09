@@ -1,65 +1,62 @@
-# Ephemeral6
+# arc3-agent-sandbox
 
-A sandboxed Claude Code workspace for playing [ARC-AGI-3](https://arcprize.org/arc-agi/3/)
-grid puzzle games as a benchmark: the agent interacts with the game purely
-through a CLI bridge, reasons about game rules from observed grid diffs, and
-records every action for later analysis — no internet access, no peeking at
-game source.
+一个用于让 Claude Code 智能体游玩 [ARC-AGI-3](https://arcprize.org/arc-agi/3/)
+网格谜题游戏的沙盒化基准测试工作区：智能体只能通过 CLI 桥接层与游戏交互，
+从观察到的网格差异中归纳游戏规则，并记录每一步动作以供事后分析——不联网、
+不偷看游戏源码。
 
-## Layout
+## 目录结构
 
 ```
-CLAUDE.md              Instructions handed to the agent (command reference)
-bridge/                 CLI + adapters that talk to the ARC-AGI-3 engine
-  play.py               Entry point: open / state / act / batch / reset / ...
-  adapter_base.py        Adapter interface
-  adapter_local.py       Local (offline) engine adapter
-  adapter_api.py         Remote ARC API adapter (scored runs)
-arcutil/                Pure helper library for the agent's own reasoning
-  objects.py             Connected-component / object tracking
-  diff.py                Frame-to-frame diffing
-  search.py               BFS/A* search over hypothesis step functions
-  hypothesis.py           Hypothesis interface (id/scope/mask()/step())
-  verify.py               Replay-based hypothesis verification
+CLAUDE.md              交给智能体的说明文档（命令速查）
+bridge/                 与 ARC-AGI-3 引擎对接的 CLI + 适配器
+  play.py               入口：open / state / act / batch / reset / ...
+  adapter_base.py        适配器接口
+  adapter_local.py       本地（离线）引擎适配器
+  adapter_api.py         远程 ARC API 适配器（计分正式跑）
+arcutil/                供智能体自己推理用的纯函数工具库
+  objects.py              连通域/对象追踪
+  diff.py                 逐帧差异对比
+  search.py                在假设的 step 函数上做 BFS/A* 搜索
+  hypothesis.py            假设接口（id/scope/mask()/step()）
+  verify.py                基于历史回放的假设验证
   budget.py, frame.py, log.py
 .claude/
-  settings.json          Locked-down permissions (scratch/-only writes, no net)
-  hooks/guard.py          PreToolUse backstop: blocks/contaminates on
-                          protected-path writes or network access attempts
-environment_files/       (gitignored) game engine source, downloaded on first run
-runs/                    (gitignored) per-run action logs
-scratch/                 (gitignored) the only directory the agent may write to
+  settings.json           权限锁定（仅可写 scratch/，禁网络）
+  hooks/guard.py           PreToolUse 兜底防护：拦截对受保护路径的写入
+                          或联网尝试
+environment_files/       （已 gitignore）首次运行时下载的游戏引擎源码
+runs/                    （已 gitignore）每次运行的动作日志
+scratch/                 （已 gitignore）智能体唯一可写的目录
 ```
 
-## How it works
+## 工作原理
 
-1. `python bridge/play.py open <game_id> --backend local` opens a game and
-   starts a new run.
-2. The agent explores with `act ACTION1..5` / `act click R C`, reading the
-   summarized diff after each step (objects moved/added/removed/recolored).
-3. The agent forms hypotheses about the underlying rules, and can verify them
-   against history with `python -m arcutil.verify <run_dir> <hyp_dir>`, or
-   guard a batch of actions with `batch plan.txt --guard H`.
-4. Every action is appended to `runs/<game>/<timestamp>/transitions.jsonl`,
-   so runs are fully replayable and auditable.
+1. `python bridge/play.py open <game_id> --backend local` 打开一局游戏，
+   新建一次 run。
+2. 智能体通过 `act ACTION1..5` / `act click R C` 探索，每步都能读到变化摘要
+   （对象的 moved/added/removed/recolored）。
+3. 智能体对游戏规则形成假设，可用
+   `python -m arcutil.verify <run_dir> <hyp_dir>` 对历史回放做验证，也可以
+   用 `batch plan.txt --guard H` 在批量执行时按假设逐步校验、失配即停。
+4. 每一步动作都会追加写入 `runs/<game>/<timestamp>/transitions.jsonl`，
+   保证每次 run 都可完整回放、可审计。
 
-Requires the `arc-agi` / `arcengine` packages (ARC Prize Foundation,
-MIT-licensed) — not vendored here. See https://github.com/arcprize for setup.
+需要 `arc-agi` / `arcengine` 包（ARC Prize Foundation 出品，MIT 协议）——
+本仓库未内置，安装方式见 https://github.com/arcprize。
 
-## Sandbox model
+## 沙盒机制
 
-`.claude/settings.json` restricts writes to `scratch/` and denies
-`WebFetch`/`WebSearch` outright. `.claude/hooks/guard.py` is a PreToolUse
-backstop behind those rules: any write outside `scratch/`, or an attempted
-network call, blocks the tool call and marks the run `runs/CONTAMINATED` (for
-read/network attempts it just logs to `runs/ATTEMPTS.log` without failing the
-run). This is what makes results comparable across runs — the agent can only
-learn the game by playing it.
+`.claude/settings.json` 限制智能体只能写入 `scratch/`，并直接禁用
+`WebFetch`/`WebSearch`。`.claude/hooks/guard.py` 是这些规则之外的一道
+PreToolUse 兜底防护：任何对 `scratch/` 以外路径的写入，或任何联网尝试，
+都会被拦截，同时把这次 run 标记为 `runs/CONTAMINATED`（对于读取/联网的
+尝试则只记录到 `runs/ATTEMPTS.log`，不会终止 run）。正是这套机制保证了
+智能体只能靠"玩"来学会游戏规则，从而让各次 run 的结果可比。
 
-## License
+## 许可
 
-The framework code in this repo (`bridge/`, `arcutil/`, hooks) has no
-upstream license attached — treat it as all-rights-reserved unless the repo
-owner adds one. The ARC-AGI-3 engine itself (`arc-agi`/`arcengine`, and any
-game source under `environment_files/`) is MIT-licensed by the ARC Prize
-Foundation and is not included here.
+本仓库中的框架代码（`bridge/`、`arcutil/`、hooks）未附带上游许可证——
+在仓库所有者添加许可证之前，视为保留所有权利。ARC-AGI-3 引擎本身
+（`arc-agi`/`arcengine`，以及 `environment_files/` 下的任何游戏源码）由
+ARC Prize Foundation 以 MIT 协议发布，未包含在本仓库中。
