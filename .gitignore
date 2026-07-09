@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.gridenv.lock
+
+# per-run artifacts (regenerated locally, not part of the framework)
+runs/*
+!runs/.gitkeep
+scratch/*
+!scratch/.gitkeep
+
+# downloaded game engine source (fetched at first `open`, MIT-licensed but
+# game-specific — not vendored here to keep the framework generic)
+environment_files/*
+!environment_files/.gitkeep
