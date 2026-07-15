@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(./**)",
+      "Glob(./**)",
+      "Grep(./**)",
+      "Write(./scratch/**)",
+      "Edit(./scratch/**)",
+      "Bash(*)",
+      "PowerShell(*)"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "Read(./environment_files/**)",
+      "Glob(./environment_files/**)",
+      "Grep(./environment_files/**)",
+      "Read(./.claude/**)",
+      "Edit(./bridge/**)",
+      "Write(./bridge/**)",
+      "Edit(./arcutil/**)",
+      "Write(./arcutil/**)",
+      "Edit(./environment_files/**)",
+      "Write(./environment_files/**)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Edit(./CLAUDE.md)",
+      "Write(./CLAUDE.md)",
+      "Edit(./gridenv.py)",
+      "Write(./gridenv.py)",
+      "Read(../**)",
+      "Glob(../**)",
+      "Grep(../**)",
+      "Write(../**)",
+      "Edit(../**)",
+      "Edit(./methodology.md)",
+      "Write(./methodology.md)"
+    ]
+  },
+  "env": {
+    "OPERATION_MODE": "offline",
+    "DISABLE_TELEMETRY": "1"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

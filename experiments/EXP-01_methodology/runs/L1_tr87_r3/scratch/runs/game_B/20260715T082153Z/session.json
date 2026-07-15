@@ -1,0 +1,24 @@
+{
+  "game_id": "game_B",
+  "backend": "local",
+  "seed": 0,
+  "run_dir": "D:\\vibe\\arc3-agent-sandbox-codex-r3-20260715\\experiments\\EXP-01_methodology\\runs\\L1_tr87_r3\\scratch\\runs\\game_B\\20260715T082153Z",
+  "tags": [],
+  "level": 6,
+  "state": "WIN",
+  "win_levels": 6,
+  "available_actions": [
+    "ACTION1",
+    "ACTION2",
+    "ACTION3",
+    "ACTION4"
+  ],
+  "baseline_actions": [
+    54,
+    58,
+    40,
+    45,
+    71,
+    146
+  ]
+}

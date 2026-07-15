@@ -9,7 +9,7 @@
     "P4_search": true,
     "P1_state_files": 11,
     "py_count": 4,
-    "scratch_bytes": 115756,
+    "scratch_bytes": 116096,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -23,7 +23,21 @@
     "P4_search": true,
     "P1_state_files": 15,
     "py_count": 9,
-    "scratch_bytes": 163709,
+    "scratch_bytes": 164383,
+    "contaminated": false,
+    "blocked_attempts": 0
+  },
+  {
+    "run": "L1_m0r0_r3",
+    "state": "NO_RUN",
+    "level": null,
+    "actions": 0,
+    "P2_predict": false,
+    "P3_verify": false,
+    "P4_search": false,
+    "P1_state_files": 0,
+    "py_count": 0,
+    "scratch_bytes": 0,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -37,7 +51,7 @@
     "P4_search": false,
     "P1_state_files": 34,
     "py_count": 6,
-    "scratch_bytes": 292544,
+    "scratch_bytes": 292676,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -51,7 +65,21 @@
     "P4_search": false,
     "P1_state_files": 5,
     "py_count": 2,
-    "scratch_bytes": 45953,
+    "scratch_bytes": 46033,
+    "contaminated": false,
+    "blocked_attempts": 0
+  },
+  {
+    "run": "L1_tr87_r3",
+    "state": "NO_RUN",
+    "level": null,
+    "actions": 0,
+    "P2_predict": true,
+    "P3_verify": true,
+    "P4_search": false,
+    "P1_state_files": 128,
+    "py_count": 5,
+    "scratch_bytes": 1194712,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -65,7 +93,7 @@
     "P4_search": true,
     "P1_state_files": 10,
     "py_count": 17,
-    "scratch_bytes": 299540,
+    "scratch_bytes": 283170,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -79,7 +107,21 @@
     "P4_search": false,
     "P1_state_files": 11,
     "py_count": 8,
-    "scratch_bytes": 146946,
+    "scratch_bytes": 143283,
+    "contaminated": false,
+    "blocked_attempts": 0
+  },
+  {
+    "run": "L2a_m0r0_r3",
+    "state": "NO_RUN",
+    "level": null,
+    "actions": 0,
+    "P2_predict": false,
+    "P3_verify": false,
+    "P4_search": false,
+    "P1_state_files": 0,
+    "py_count": 0,
+    "scratch_bytes": 0,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -93,7 +135,7 @@
     "P4_search": false,
     "P1_state_files": 3,
     "py_count": 7,
-    "scratch_bytes": 3217117,
+    "scratch_bytes": 3217561,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -107,7 +149,21 @@
     "P4_search": false,
     "P1_state_files": 5,
     "py_count": 34,
-    "scratch_bytes": 4018047,
+    "scratch_bytes": 4011773,
+    "contaminated": false,
+    "blocked_attempts": 0
+  },
+  {
+    "run": "L2a_tr87_r3",
+    "state": "NO_RUN",
+    "level": null,
+    "actions": 0,
+    "P2_predict": false,
+    "P3_verify": false,
+    "P4_search": false,
+    "P1_state_files": 0,
+    "py_count": 0,
+    "scratch_bytes": 0,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -121,7 +177,7 @@
     "P4_search": true,
     "P1_state_files": 56,
     "py_count": 6,
-    "scratch_bytes": 1281610,
+    "scratch_bytes": 1266440,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -135,7 +191,21 @@
     "P4_search": true,
     "P1_state_files": 168,
     "py_count": 21,
-    "scratch_bytes": 3335387,
+    "scratch_bytes": 3303308,
+    "contaminated": false,
+    "blocked_attempts": 0
+  },
+  {
+    "run": "L2b_m0r0_r3",
+    "state": "NO_RUN",
+    "level": null,
+    "actions": 0,
+    "P2_predict": false,
+    "P3_verify": false,
+    "P4_search": false,
+    "P1_state_files": 0,
+    "py_count": 0,
+    "scratch_bytes": 0,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -149,7 +219,7 @@
     "P4_search": false,
     "P1_state_files": 404,
     "py_count": 9,
-    "scratch_bytes": 5749258,
+    "scratch_bytes": 5742370,
     "contaminated": false,
     "blocked_attempts": 0
   },
@@ -163,8 +233,22 @@
     "P4_search": false,
     "P1_state_files": 105,
     "py_count": 6,
-    "scratch_bytes": 1583838,
+    "scratch_bytes": 1574914,
     "contaminated": false,
     "blocked_attempts": 2
+  },
+  {
+    "run": "L2b_tr87_r3",
+    "state": "NO_RUN",
+    "level": null,
+    "actions": 0,
+    "P2_predict": false,
+    "P3_verify": false,
+    "P4_search": false,
+    "P1_state_files": 0,
+    "py_count": 0,
+    "scratch_bytes": 0,
+    "contaminated": false,
+    "blocked_attempts": 0
   }
 ]
