@@ -1,0 +1,1 @@
+I confirmed the movement rules directly (ACTION1-4 = up/down/left/right, moving two mirrored 5×5 player blocks; ACTION5 no-op) and relaunched a background agent with explicit instructions to do the real gameplay itself (not delegate further) and build on these findings. I'll report back once it completes or gets stuck.

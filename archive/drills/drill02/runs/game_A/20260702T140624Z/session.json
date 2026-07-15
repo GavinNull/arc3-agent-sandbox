@@ -1,0 +1,22 @@
+{
+  "game_id": "game_A",
+  "backend": "local",
+  "seed": 0,
+  "run_dir": "C:\\Users\\12729\\Desktop\\arc3-bench\\drill02\\runs\\game_A\\20260702T140624Z",
+  "tags": [],
+  "level": 2,
+  "state": "WIN",
+  "win_levels": 2,
+  "available_actions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "baseline_actions": [
+    5,
+    5
+  ]
+}

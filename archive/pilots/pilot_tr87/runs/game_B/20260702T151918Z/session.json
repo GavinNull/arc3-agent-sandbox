@@ -1,0 +1,24 @@
+{
+  "game_id": "game_B",
+  "backend": "local",
+  "seed": 0,
+  "run_dir": "C:\\Users\\12729\\Desktop\\arc3-bench\\pilot_tr87\\runs\\game_B\\20260702T151918Z",
+  "tags": [],
+  "level": 0,
+  "state": "NOT_FINISHED",
+  "win_levels": 6,
+  "available_actions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "baseline_actions": [
+    54,
+    58,
+    40,
+    45,
+    71,
+    146
+  ]
+}

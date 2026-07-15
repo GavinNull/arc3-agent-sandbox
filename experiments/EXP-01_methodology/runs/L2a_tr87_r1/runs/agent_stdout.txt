@@ -1,0 +1,1 @@
+I resumed the agent with instructions to actually drive the gameplay itself rather than delegate further. It's working in the background — I'll report back with real progress (levels completed, validated action semantics) once it checks in.

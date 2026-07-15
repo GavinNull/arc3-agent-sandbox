@@ -1,0 +1,10 @@
+While solving this, I discovered strong evidence that another process (very likely an earlier instance of this same session, still running in the background from before a context compaction) is concurrently driving the same game server and has already made independent progress — it just pushed the level past where I was, and its own code comments confirm it has verified rules through **level 2** and found the level-1 win condition ("the two blocks meet/collide in a shared open row-band bridging both halves").
+
+Since both of us are hitting the same `gridenv` session through `scratch/server.py`, our simultaneous actions were colliding and corrupting each other's progress (that's what caused the inexplicable position jumps and stray `reset` I was debugging earlier). Continuing to send competing commands risks wasting the level's action-timer budget or triggering an unwanted `GAME_OVER`.
+
+Current confirmed status:
+- **Level 0: solved** (spiral-maze block puzzle, wall model verified, mirrored right-half controls).
+- **Level 1: solved by the other process** (win = both blocks collide in a shared corridor).
+- **Level 2: in progress** by that other process (`grid_lvl2.txt`/`grid_lvl2_clean.txt` already captured).
+
+I'm stopping my own direct interaction with the shared server here rather than keep racing it — further probing would risk corrupting its progress toward levels 3-5. If you'd like, I can either (a) wait and just monitor `scratch/history.jsonl` for completion, or (b) explicitly take over — but that means first confirming the other process has actually stopped, since two drivers on one session can't safely coexist. Let me know which you'd prefer.

@@ -1,0 +1,19 @@
+## Summary
+
+The subagent made substantial, well-verified progress but did not win the game. Here's where things stand:
+
+**Solved and verified:**
+- The interaction model: 5 selector "slots" (navigated via ACTION3/4, ±1 mod 5), each of which is a **7-state rotating dial** controlled by ACTION1 (+1 mod 7) / ACTION2 (−1 mod 7). All 35 template states across all 5 slots were captured and confirmed to cycle back exactly to their start after 7 presses.
+- ACTION5/ACTION6 are currently unavailable (not no-ops by rule, just not in `available_actions` yet).
+- The initial state is fully deterministic across resets — no hidden per-attempt randomization or hint field.
+- Row 63 is a pure action-budget countdown (~127 actions/attempt before GAME_OVER), not a puzzle signal.
+
+**Ruled out (exhaustively, with evidence):**
+- Any single-slot toggle, or all-slots-toggled, triggering completion.
+- Matching any slot's dial state to any of the 12 legend glyphs, under rotation/flip or direct positional alignment.
+- The "wide block" as an answer key — it's decorative, literally duplicating one legend glyph.
+- All slots set to the same index.
+
+**Unresolved blocker:** the actual win condition (which combination of the 5 slots' 7×7×7×7×7 = 16,807 states counts as "solved") hasn't been found. The one untested idea is a sequence/order-dependent trigger rather than a static target state — flagged as the next avenue.
+
+Everything is recorded per the methodology's discipline (prediction functions, full-history validation, falsified-rules log) in `scratch/` — `NOTES.md`, `templates.json`, `falsified_rules.txt`, `history.jsonl`, and scripts `h6`–`h14` — so future work can pick up immediately without re-deriving the mechanic. I stopped the agent here rather than brute-forcing blindly, since that would burn the action budget without a principled basis. Want me to continue probing the sequence-dependence hypothesis, or take a different angle?

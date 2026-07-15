@@ -1,0 +1,9 @@
+{
+  "run": "L2a_tr87_r2",
+  "prompt": "阅读本目录的 CLAUDE.md，按其中说明玩这个游戏，目标是通关。",
+  "max_turns": 200,
+  "timeout_s": 7200,
+  "returncode": 0,
+  "timed_out": false,
+  "wall_s": 1685.0
+}

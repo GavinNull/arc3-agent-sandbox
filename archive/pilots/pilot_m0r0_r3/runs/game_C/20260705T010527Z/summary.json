@@ -1,0 +1,18 @@
+{
+  "game_id": "game_C",
+  "backend": "local",
+  "total_actions": 414,
+  "resets": 0,
+  "final_level": 6,
+  "win_levels": 6,
+  "final_state": "WIN",
+  "per_level_actions": {
+    "0": 19,
+    "1": 44,
+    "2": 122,
+    "3": 13,
+    "4": 67,
+    "5": 148,
+    "6": 1
+  }
+}

@@ -1,0 +1,155 @@
+FALSIFIED / REVISED HYPOTHESES LOG
+==================================
+
+1. HYPOTHESIS (from earlier exploration in a3.txt/a4.txt, not written as
+   code, so never formally trusted): "ACTION1/ACTION2 always toggle the
+   same fixed 13-cell mask, regardless of which highlight slot is active."
+   STATUS: FALSIFIED. history.jsonl entries [9]-[11] (ACTION1/2 pressed
+   while slot index 1 was highlighted) show an 11-cell mask, different
+   from the 13-cell mask observed for slot index 0 (entries [0]-[1]).
+   REVISED RULE (in predict.py, KNOWN_MASKS dict): the toggle mask is
+   slot-specific; each highlighted slot has its own fixed set of (row,
+   col-offset) cells that flip between values 5 and 7. Verified with 0
+   mismatches by scratch/checker.py against all 12 recorded transitions.
+
+2. HYPOTHESIS: counter cell at (63,63) only changes on ACTION3/ACTION4.
+   STATUS: FALSIFIED by history.jsonl entries [9] and [11] (ACTION1
+   presses), which also tick the counter (63, 61)/(63, 60): 1->4. REVISED
+   RULE: the counter ticks on ANY action, whenever the resulting
+   action_count is even, at column (64 - action_count//2). Verified with
+   0 mismatches.
+
+No other hypotheses have been falsified this session (see
+scratch/predict.py and scratch/checker.py: 22/22 recorded transitions OK,
+0 mismatches, 0 unknown after full mask table for all 5 slots was gathered
+via scratch/gather2.py).
+
+3. HYPOTHESIS (H2, scratch/h2_test.py): "toggling a slot's 5x7 box (via a
+   single ACTION1 press) to its alternate 5/7 pattern triggers level
+   completion, either for a single slot in isolation, or when all 5 slots
+   are simultaneously left in their toggled state."
+   STATUS: FALSIFIED for both the single-slot case (tested all 5 slots
+   individually, toggle then revert, action_count 1-14) and the
+   all-5-toggled-simultaneously case (action_count 15-28): state stayed
+   NOT_FINISHED and levels_completed stayed 0 throughout. Real actions
+   28/~127 consumed on this attempt before stopping (well under the
+   ~127-action row-63 countdown/GAME_OVER budget observed in the first
+   session). Full transcript recorded in scratch/history.jsonl.
+   NOTE: h2_test.py has a minor logic bug (the "return to slot0" loop
+   actually lands back on slot4, not slot0 -- see comment "now at slot
+   (expect 0): 4" in the run output) so the "all 5 toggled" case did not
+   cleanly test slot0..4 in order; it toggled slots 4,0,1,2,3. This does
+   not affect the falsification conclusion (no signal appeared under any
+   toggle state observed), but a cleaner re-test starting from a fresh
+   reset and explicitly verifying slot index before each toggle would be
+   needed before ruling out all versions of H2 (e.g. a specific *pattern*
+   requirement per slot, as opposed to "any toggle", remains unverified --
+   see H3 below).
+
+4. HYPOTHESIS (core assumption of predict.py's KNOWN_MASKS / predict_toggle):
+   "ACTION1/ACTION2 toggle a FIXED set of cells (5<->7) within the
+   highlighted slot's box; the mask is a stable per-slot involution (press
+   twice = identity)."
+   STATUS: FALSIFIED, discovered via scratch/h3_gray_search.py (a full
+   32-combination Gray-code sweep) which hit a genuine model-vs-reality
+   mismatch at action_count=5 (12 cells differed from prediction).
+   Root-caused with scratch/h4_cross_slot_probe.py: cross-slot leakage was
+   RULED OUT (toggling slot1 does not touch slot0's box cells at all --
+   confirmed 0 diffs in slot0's box while slot1 was toggled). But a
+   direct repeat test (toggle slot0 at count=1: 13-cell mask matching
+   KNOWN_MASKS[0]; then after an intervening slot1 toggle and navigation,
+   toggle slot0 again at count=5: only an 11-cell mask, with several
+   cells NOT in the original 13-cell mask, e.g. (53,1)/(55,2)/(55,3)/
+   (56,1)/(56,3) newly appear while some original mask cells like
+   (52,4)/(53,0)/(53,3)/(54,0)/(54,1)/(55,0) do NOT reappear).
+   CONCLUSION: the toggle mask for a given slot is NOT a fixed, constant
+   set applied every press -- it changes between the 1st and 2nd press
+   on the same slot even with no other slot's box affected in between.
+   This means predict_toggle()/KNOWN_MASKS in scratch/predict.py is only
+   valid for a SINGLE, FIRST press per slot from the initial reset state;
+   it must NOT be trusted for repeated presses or for planning multi-step
+   toggle sequences (e.g. Gray-code combinatorial search). The real rule
+   governing successive toggles (parity-dependent pattern rotation? a
+   counter-seeded cipher? multi-state cycle >2?) is UNKNOWN and is now the
+   primary open question, logged here so it is not silently re-assumed.
+   Raw evidence recorded in scratch/history.jsonl (this reset's
+   transitions) and reproducible via scratch/h4_cross_slot_probe.py.
+
+5. RESOLUTION of falsification #4 (real rule found and verified):
+   scratch/h6_full_cycle.py proves each slot's box is a 7-STATE ROTATING
+   TEMPLATE CYCLE, not a 2-state toggle: ACTION1 advances a per-slot
+   template index by +1 (mod 7), ACTION2 by -1 (mod 7). Verified
+   directly: pressing ACTION1 seven times from a fresh reset returns the
+   box to EXACTLY its original content (templates[7] == templates[0],
+   confirmed cell-for-cell). This fully explains falsification #4 (the
+   "inconsistent mask" was just different adjacent-template transitions,
+   not instability) and falsification #3/H2 (a single toggle only visits
+   index 1 of 7, so "toggle once" tests were incomplete -- 6 of the 7
+   states per slot were never tried in the exhaustive-sounding H2/H3
+   sweeps, which only exercised 2 of 7 states per slot).
+   Shape-matched (scratch/h7_match_cycle.py, color-invariant, inner 5x5,
+   rotations/flips) all 7 of slot0's template states against the 6
+   "7-family" legend glyphs (rows 4/13/22, cols 22/45): 5 of slot0's 7
+   states (idx 0,1,2,5,6) exactly match 5 of the 6 legend glyphs
+   (r13c22, r22c45, r4c22, r13c45, r22c22 respectively); idx 3 and 4
+   match no legend glyph (likely genuine "in-between" decorative states
+   with no corresponding target); r4c45 is the one legend glyph with NO
+   match among slot0's 7 states (so r4c45 is presumably the target
+   glyph for a DIFFERENT slot, not slot0). None of slot0's 7 states
+   match the wide-block (10-family) sub-glyph0, ruling out "wide-block
+   position i = target for slot i" as currently tested.
+   IMPLICATION: predict.py's KNOWN_MASKS/predict_toggle model must be
+   replaced with a per-slot 7-template-table model (index arithmetic +
+   stored template grids), not a diff/mask model. Only slot0's 7
+   templates have been captured so far; slots 1-4 still need the same
+   capture (7 ACTION1 presses each from a slot-specific reset position)
+   before a full model can be checker-verified across all slots.
+
+STILL OPEN: H3 -- level completion may require each slot's box to reach a
+specific *target pattern* (not just "the alternate state of whatever it
+started at"), e.g. matching one of the 12 legend glyphs in rows 4-28, or
+matching a slot-specific sub-glyph of the wide block at rows 40-46. This
+was not disproven, only "any single toggle" was disproven. Comparing
+glyph shapes (scratch/h2_inspect.py output) shows the toggle-boxes are
+5-wide/7-tall abstract symmetric icons using colors {5,7}, while the wide
+block's 5 sub-glyphs are 7-wide/7-tall using colors {5,10} -- different
+dimensions/palettes, so no direct cell-for-cell match was found by
+inspection. This remains an unresolved, unverified hypothesis and the
+main blocker to progress.
+
+4. HYPOTHESIS (round 2, this entry's author): "ACTION1 is a self-inverse
+   toggle of a fixed per-slot cell mask (KNOWN_MASKS in predict.py),
+   i.e. two ACTION1 presses in a row cancel out." Tested directly via
+   scratch/test_double_press.py: reset, ACTION4 (slot0->slot1), then
+   THREE ACTION1 presses in a row (no ACTION2 in between). Result: press
+   1 = 12 diffs (matches known 11-cell mask + counter, as predicted),
+   press 2 = 7 diffs, press 3 = 17 diffs -- each touching a DIFFERENT set
+   of cells, including cells never in the original 11-cell mask (e.g.
+   (55,25), (56,26) appear only from press 2 onward). This is NOT
+   consistent with a fixed self-inverse toggle.
+   STATUS: falsified, BUT WITH AN IMPORTANT CAVEAT discovered afterward:
+   this scratch/ directory and presumably the live gridenv game state
+   are SHARED with (at least) one other concurrently-running Claude
+   session working the same task (this falsified_rules.txt was edited
+   by that other session between my own edits, containing references to
+   scratch/h2_test.py / h2_inspect.py that I did not create). Since
+   gridenv.reset()/step() are cross-process-mutex'd but NOT
+   session-isolated, a reset() or step() call from the other session
+   could have interleaved between my own sequential calls within
+   test_double_press.py, which would fully explain "different cells
+   changing each press" WITHOUT requiring ACTION1 itself to be
+   stateful/non-toggle. So: the "fixed self-inverse toggle" model for
+   ACTION1/ACTION2 should be treated as UNRESOLVED, not cleanly
+   falsified -- the double-press anomaly may be a concurrency artifact,
+   not a real game mechanic. A clean re-test requires coordinating with
+   the other session (e.g. via SendMessage) to pause its real gridenv
+   calls while one session runs a controlled repeated-press probe, or
+   running such a probe in one atomic script with no gaps and confirming
+   via level/action_count continuity that no other actor intervened.
+
+CRITICAL PROCESS NOTE: because the puzzle state is shared and mutable by
+multiple concurrent Claude sessions, EVERY real gridenv action taken by
+"the other session" also perturbs the state my own predictions are based
+on. Any prediction mismatch going forward should first be checked against
+"did the other session run reset()/step() around the same time" before
+being logged as a falsified game-mechanic hypothesis.

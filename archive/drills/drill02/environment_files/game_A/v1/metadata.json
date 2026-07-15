@@ -1,0 +1,10 @@
+{
+  "game_id": "game_A-v1",
+  "title": "game_A",
+  "class_name": "GameA",
+  "tags": [],
+  "baseline_actions": [
+    5,
+    5
+  ]
+}

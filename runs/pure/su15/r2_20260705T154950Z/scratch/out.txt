@@ -1,0 +1,2 @@
+state GAME_OVER levels_completed 0 win_levels 0 grids len 0
+---SEQ 35 DONE---
