@@ -1,0 +1,12 @@
+{
+  "game_id": "game_B",
+  "backend": "local",
+  "total_actions": 15,
+  "resets": 0,
+  "final_level": 0,
+  "win_levels": 6,
+  "final_state": "NOT_FINISHED",
+  "per_level_actions": {
+    "0": 15
+  }
+}

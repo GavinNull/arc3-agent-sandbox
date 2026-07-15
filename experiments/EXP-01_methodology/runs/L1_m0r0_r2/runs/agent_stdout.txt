@@ -1,0 +1,1 @@
+Told it to proceed with the return-to-original test, then move to a full single-block sweep with a raised checkpoint (~150 actions) before checking in again. Waiting on the next update.

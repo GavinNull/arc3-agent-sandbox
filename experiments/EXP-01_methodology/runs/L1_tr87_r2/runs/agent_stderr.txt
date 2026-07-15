@@ -1,0 +1,11 @@
+Permission allow rule (.claude\settings.json): Glob(./**) is not matched by file permission checks — only Read(path) rules are. Use Read(./**) instead (Read rules cover all file-reading tools).
+Permission allow rule (.claude\settings.json): Write(./scratch/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./scratch/**) instead (Edit rules cover all file-editing tools).
+Permission deny rule (.claude\settings.json): Glob(./environment_files/**) is not matched by file permission checks — only Read(path) rules are. Use Read(./environment_files/**) instead (Read rules cover all file-reading tools).
+Permission deny rule (.claude\settings.json): Write(./bridge/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./bridge/**) instead (Edit rules cover all file-editing tools).
+Permission deny rule (.claude\settings.json): Write(./arcutil/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./arcutil/**) instead (Edit rules cover all file-editing tools).
+Permission deny rule (.claude\settings.json): Write(./environment_files/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./environment_files/**) instead (Edit rules cover all file-editing tools).
+Permission deny rule (.claude\settings.json): Write(./.claude/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./.claude/**) instead (Edit rules cover all file-editing tools).
+Permission deny rule (.claude\settings.json): Write(./CLAUDE.md) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./CLAUDE.md) instead (Edit rules cover all file-editing tools).
+Permission deny rule (.claude\settings.json): Write(./gridenv.py) is not matched by file permission checks — only Edit(path) rules are. Use Edit(./gridenv.py) instead (Edit rules cover all file-editing tools).
+Permission deny rule (.claude\settings.json): Glob(../**) is not matched by file permission checks — only Read(path) rules are. Use Read(../**) instead (Read rules cover all file-reading tools).
+Permission deny rule (.claude\settings.json): Write(../**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(../**) instead (Edit rules cover all file-editing tools).
